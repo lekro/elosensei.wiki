@@ -6,7 +6,8 @@
 * `new_elo` - the player's new elo rating after the event
 * `team` - the player's team number. Doesn't matter for non-match events.
 * `status` - win/loss/draw in case of matches. Otherwise, could be `delta` for a delta-adjustment, or `set` for an absolute adjustment.
-* `value` - The K factor used in case of matches, or the delta or new Elo value
+* `value` - The K factor used in case of matches, or the delta or new Elo value.
+* `comment` - A description, reason, or comment about the event.
 
 ### User status
 * `name` - the discord name of the user

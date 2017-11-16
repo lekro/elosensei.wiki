@@ -5,8 +5,8 @@ Using the new API, it is easy and intuitive to add, edit, and delete events in t
 Use the `add` command.
 
 USAGE: `add EVENTTYPE EVENTSPEC`
-where `EVENTTYPE` is a valid event type
-and `EVENTSPEC` is the specification for the event
+
+where `EVENTTYPE` is a valid event type and `EVENTSPEC` is the specification for the event
 
 ## Adding a match
 
@@ -27,19 +27,23 @@ For example, `add match player1 win player2 loss` adds a match where player1 won
 ### Custom K factor
 If you wish to change the match weighting, use a custom K factor.
 After all the teams, specify the K factor as an integer after the -k flag.
+
 For example, `add match player1 win player2 loss -k 35` adds a match where player1 won against player2, with a K factor of 35.
 
 ## Adding an adjustment event
 `EVENTSPEC` will be of the format
 `PLAYER VALUE [-t YYYY-mm-dd/HH:MM] [-c "comment"]`
+
 Just like in matches, `PLAYER` can be a mention, player name, or discord user ID.
 Valid adjustment event types include `set`, `delta`, and `delta_inline`.
 
 ### Set events:
 "Set events" set the player's Elo rating to the value specified by `VALUE`.
+
 This is useful to specify a player's initial score if all or part of the match
 history has been lost. Be sure to specify the timestamp if other matches are to
 be recorded in the past.
+
 For example, `add set player1 1240` sets player1's Elo rating to 1240.
 
 ### Delta events

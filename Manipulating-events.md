@@ -76,16 +76,23 @@ when showing matches and is useful to document the occasion or reason for an eve
 For example, `add delta player1 160 -c "Achievement get~!"` will add 160 points to player1's masked score, and assign the comment `Achievement get~!` to the event.
 
 # Editing events
-`elo edit EVENTID NEWEVENT`
 
-Note that editing an event causes the bot to recalculate Elo ratings for everyone from scratch!
+Use the `edit` command.
+
+USAGE: `elo edit EVENTID EVENTTYPE EVENTSPEC`
+
+`edit` replaces the event with the given `EVENTID` with the event specified by `EVENTTYPE EVENTSPEC`. The format of `EVENTTYPE EVENTSPEC` is the same as in the `add` command. The only difference is that any missing values will be filled in from the event which is being edited.
+
+All the `edit` command does in the end is replace the old event with the new one.
+
+*Note that editing an event causes the bot to recalculate Elo ratings for everyone from scratch!*
 
 # Deleting events
-`elo delete EVENTID`
 
-Note that deleting an event causes the bot to recalculate Elo ratings for everyone from scratch!
+Use the `delete` command.
 
-# Specifying events (as in NEWEVENT or EVENT)
+USAGE: `delete EVENTID`
 
-`EVENT := EVENTTYPE EVENTSPEC`
-EVENTTYPE determines the parsing of EVENTSPEC.
+Deletes the event with event ID specified by `EVENTID`.
+
+*Note that deleting an event causes the bot to recalculate Elo ratings for everyone from scratch!*

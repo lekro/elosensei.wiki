@@ -4,6 +4,12 @@ Using the new API, it is easy and intuitive to add, edit, and delete events in t
 
 ## Adding a match
 
+Use the `add` command.
+
+USAGE: `add EVENTTYPE EVENTSPEC`
+where `EVENTTYPE` is a valid event type
+and `EVENTSPEC` is the specification for the event
+
 `EVENTSPEC` will be of the format
 `TEAM1 TEAM1-STATUS TEAM2 TEAM2-STATUS [-k kFactor] [-t YYYY-mm-dd/HH:MM] [-c "comment"]`.
 
@@ -26,8 +32,8 @@ For example, `add match player1 win player2 loss -k 35` adds a match where playe
 ## Adding an adjustment event
 `EVENTSPEC` will be of the format
 `PLAYER VALUE [-t YYYY-mm-dd/HH:MM] [-c "comment"]`
-Just like in matches, PLAYER can be a mention, player name, or discord user ID.
-Valid adjustment event types include `*`set`*`, `*`delta`*`, and `*`delta_inline`*`.
+Just like in matches, `PLAYER` can be a mention, player name, or discord user ID.
+Valid adjustment event types include `set`, `delta`, and `delta_inline`.
 
 ### Set events:
 "Set events" set the player's Elo rating to the value specified by `VALUE`.
@@ -38,7 +44,7 @@ For example, `add set player1 1240` sets player1's Elo rating to 1240.
 
 ### Delta events
 "Delta events" add a mask on top of the player's Elo rating, boosting or punishing 
-their score as it appears in the `*`top`*` or `*`player`*` commands. This is useful
+their score as it appears in the `top` or `player` commands. This is useful
 if you wish to reward/punish players with some change in score, without breaking
 the dynamics of Elo rating.
 

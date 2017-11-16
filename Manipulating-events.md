@@ -66,11 +66,14 @@ These options can be set for all events.
 If you wish to record matches which occurred in the past, specify a custom timestamp.
 After all the teams, specify the timestamp in the format YYYY-mm-dd/HH:MM after the 
 -t flag. The time must be in 24-hour format and in the UTC timezone.
+
 For example, `add match player1 win player2 loss -t 1999-12-31/23:59` records a match where player1 won against player2 on Dec. 31, 1999, one minute before midnight in UTC.
 
 ### Comment
 A comment can be specified by entering text inside quotes after a -c. This appears
 when showing matches and is useful to document the occasion or reason for an event.
+
+For example, `add delta player1 160 -c "Achievement get~!"` will add 160 points to player1's masked score, and assign the comment `Achievement get~!` to the event.
 
 # Editing events
 `elo edit EVENTID NEWEVENT`

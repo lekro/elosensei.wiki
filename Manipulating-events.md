@@ -96,3 +96,19 @@ USAGE: `delete EVENTID`
 Deletes the event with event ID specified by `EVENTID`.
 
 *Note that deleting an event causes the bot to recalculate Elo ratings for everyone from scratch!*
+
+# Recalling events
+
+Use the `show` command.
+
+USAGE: `show ID_OR_DATE [page]`
+
+## Recalling by event ID
+Specifying an integer for `ID_OR_DATE` recalls the event with that eventID.
+
+For example, `show 2` will show the event with event ID 2, if such an event exists.
+
+## Recalling by date
+Specifying a date in the format `YYYY-mm-dd` for `ID_OR_DATE` will recall all events which occurred on that day. This
+may create more pages of events than can be displayed at once without getting ratelimited. In that case, the first 
+event card will also have something about which page of cards is being shown. The optional argument `page` specifies which page is to be shown in that case.

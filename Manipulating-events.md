@@ -2,13 +2,13 @@ Using the new API, it is easy and intuitive to add, edit, and delete events in t
 
 # Adding events
 
-## Adding a match
-
 Use the `add` command.
 
 USAGE: `add EVENTTYPE EVENTSPEC`
 where `EVENTTYPE` is a valid event type
 and `EVENTSPEC` is the specification for the event
+
+## Adding a match
 
 `EVENTSPEC` will be of the format
 `TEAM1 TEAM1-STATUS TEAM2 TEAM2-STATUS [-k kFactor] [-t YYYY-mm-dd/HH:MM] [-c "comment"]`.

@@ -96,3 +96,11 @@ USAGE: `delete EVENTID`
 Deletes the event with event ID specified by `EVENTID`.
 
 *Note that deleting an event causes the bot to recalculate Elo ratings for everyone from scratch!*
+
+# Recalculating ratings
+
+If you feel like the ratings/ranks/roles aren't correct, or you made some changes to the configuration, it may
+be needed to recalculate the Elo ratings from scratch. Since the bot saves the entire event history,
+this is no problem. Simply use the recalculate command.
+
+USAGE: `recalculate`

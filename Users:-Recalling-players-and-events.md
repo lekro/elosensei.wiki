@@ -1,3 +1,11 @@
+# Recalling the top players
+
+Use the `top` command.
+
+USAGE: `top [number] [method]`
+
+Gives a list of the `[number]` top players, using `[method]` of computing their score.
+
 # Recalling players
 
 Use the `player` command.

@@ -46,18 +46,37 @@ be recorded in the past.
 
 For example, `add set player1 1240` sets player1's Elo rating to 1240.
 
-### Delta events
-"Delta events" add a mask on top of the player's Elo rating, boosting or punishing 
+(Even though maybe it's a bit confusing to say `add set`, the way it works is
+that the bot adds an event of type `set`, with a particular timestamp. This 
+way of thinking is important when considering that the bot can recalculate
+the Elo ratings and scores of all players on the fly.)
+
+### Mask events
+"Mask events" add a mask on top of the player's Elo rating, boosting or punishing 
 their score as it appears in the `top` or `player` commands. This is useful
 if you wish to reward/punish players with some change in score, without breaking
 the dynamics of Elo rating.
 
-### Inline delta events
-"Inline delta events" are delta events, except they change the player's actual
-Elo rating instead of changing a mask. DO NOT use this type of event unless
-you actually know what you're doing and are using this for some sort of special
-event which actually represents players' skill but can't be recorded using
-`match` somehow.
+To specify an Elo mask, use `mask PLAYERNAME MASK`. You can have a negative `MASK`.
+The `PLAYERNAME` is parsed as it is in matches.
+
+### Delta events
+"Delta events" are delta events, except they change the player's actual
+Elo rating instead of changing a mask. This is useful for documenting achievements
+and other things which reflect a player's skill. However, do note that the following
+situation is possible:
+- Player 1 has 1200 elo
+- Player 2 has 1200 elo
+- Player 1 is punished with -200 elo
+- Player 1 wins against player 2.
+- Result is that player 2 loses more elo than expected through a loss because player
+1's skill is actually that of a 1200 elo player, but the system thought he was 1000 elo.
+
+However, since achievements are ideally not completely arbitrary, they could actually 
+reflect an increase in a player's skill level.
+
+To specify an Elo delta, use `delta PLAYERNAME DELTA`. You can have a negative `DELTA`.
+The `PLAYERNAME` is parsed as it is in matches.
 
 ## Common options
 These options can be set for all events.
